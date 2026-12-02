@@ -1,4 +1,4 @@
-# Third-party notices — Whale Appearance 0.6.1
+# Third-party notices — Whale Appearance 0.6.2
 
 Copyright (c) 2026 dsh-wallpaper-plugins contributors.
 
@@ -40,3 +40,11 @@ Wallpaper Engine, wallpaper projects/previews, the official DeepSeek Harness
 installer, user profiles, account data and desktop screenshots are not bundled.
 They retain their respective owners' terms. Build tools and host-provided modules
 are not redistributed as part of the plugin payload.
+
+## TurboJPEG
+
+This software is based in part on the work of the Independent JPEG Group.
+
+The bundled `assets/wallpaper/turbojpeg.dll` is built from libjpeg-turbo 3.1.4.1.
+See the [upstream license](licenses/libjpeg-turbo-LICENSE.md) and the
+[IJG README](licenses/libjpeg-turbo-README.ijg) for the original terms and attribution.
