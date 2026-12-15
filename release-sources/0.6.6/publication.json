@@ -1,0 +1,38 @@
+{
+  "version": "0.6.6",
+  "github": {
+    "version": "0.6.6",
+    "url": "https://github.com/xuanlangzhu-hub/dsh-wallpaper-plugins/releases/tag/dsh-whale-mist-v0.6.6",
+    "releaseId": 482966915,
+    "targetCommit": "0888533e707e8b6304e63ceed6fc152f85cad4eb",
+    "latest": true,
+    "publishedAt": "2026-12-15T09:37:07Z",
+    "anonymousAssets": [
+      {
+        "file": "dsh-whale-mist-0.6.6-windows-x64.zip",
+        "bytes": 8024115,
+        "sha256": "c13957cf77884a1adea589060b1e2c6cd0da8b52bc1a5dd8c83bdb6d64dbe779"
+      },
+      {
+        "file": "dsh-whale-mist-0.6.6-windows-x64.zip.sha256",
+        "bytes": 103,
+        "sha256": "30f2c9f4d4d567e1a8e3ac2cafe0106f233e2114c74e001828d775029b7424ce"
+      }
+    ]
+  },
+  "npm": {
+    "version": "0.6.6",
+    "url": "https://www.npmjs.com/package/dsh-whale-mist/v/0.6.6",
+    "tags": {
+      "next": "0.6.0-rc.53.npm.1",
+      "latest": "0.6.6"
+    },
+    "publishedAt": "2026-12-15T09:43:23.499Z",
+    "archiveBytes": 8241885,
+    "sha256": "31acecb1813b351908b112b04a7a6212f65cfe46bad9c5540106592786799437",
+    "shasum": "d64b926550b324c9b605f20a8d52d6f2b6380f8b",
+    "integrity": "sha512-EfLbMBhOkmO3HAfvB4QidYiCz2i+jKWFHAoIdrHGZI7w7sPgtK88vq698DJqBTBhjVzsIeehLTRJTzHljhaaTQ==",
+    "anonymousDownloadIdentical": true
+  },
+  "desktopAcceptance": "0.6.6 / DeepSeek Harness 0.3.0-rc.2 (custom dark palette, user bubble & semantic accents verified)"
+}
