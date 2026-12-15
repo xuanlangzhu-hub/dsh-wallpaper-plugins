@@ -1,0 +1,18 @@
+# Whale 外观 0.6.6 发行来源
+
+`package/` 保存 npm 与 GitHub 安装包的完整载荷，`native/` 保存对应原生助手源码。基于 0.6.5 进行纯前端外观升级：新增鲸渊深色配色「自定义」取色与安全深色阶派生，并扩展强调色对用户消息气泡、引用竖线、列表项目符号、选区高亮与轨迹元素的联动（行内代码与普通加粗文字保持官方默认）。全部原生二进制与第三方组件与 0.6.5 逐字节一致。
+
+## 重建安装包
+
+从仓库根目录运行 PowerShell。使用 Node.js 24、npm 11 和 Python 3。
+
+```powershell
+$npmCli = Join-Path (Split-Path (Get-Command npm.cmd).Source) 'node_modules/npm/bin/npm-cli.js'
+python release-sources/0.6.6/build-release.py --npm-cli $npmCli --output release/whale-0.6.6-rebuild
+```
+
+输出目录应尚未存在。配方校验包成员、第三方 DLL 和原生源码指纹，生成 npm tgz、内含同一 tgz 的 Windows ZIP 与校验文件。`package-manifest.json` 记录发布载荷的摘要。
+
+原生助手使用 Windows x64 的 .NET 10 SDK 构建，项目直接引用随包 DLL，源码和构建指纹见 `package/BUILD_PROVENANCE.json`。TurboJPEG 使用未修改的 libjpeg-turbo 3.1.4.1 源码构建，来源和构建选项同样记录在该文件中。原始许可随包分发。
+
+[发行说明](RELEASE_NOTES.md) · [安装说明](INSTALL.md)
