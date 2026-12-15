@@ -1,7 +1,7 @@
 # Whale 外观 · DSH Wallpaper Plugins
 
-[![GitHub Release](https://img.shields.io/github/v/release/xuanlangzhu-hub/dsh-wallpaper-plugins?label=GitHub%20Release)](https://github.com/xuanlangzhu-hub/dsh-wallpaper-plugins/releases/tag/dsh-whale-mist-v0.6.3)
-[![npm](https://img.shields.io/npm/v/dsh-whale-mist?label=npm)](https://www.npmjs.com/package/dsh-whale-mist/v/0.6.3)
+[![GitHub Release](https://img.shields.io/github/v/release/xuanlangzhu-hub/dsh-wallpaper-plugins?label=GitHub%20Release)](https://github.com/xuanlangzhu-hub/dsh-wallpaper-plugins/releases/tag/dsh-whale-mist-v0.6.4)
+[![npm](https://img.shields.io/npm/v/dsh-whale-mist?label=npm)](https://www.npmjs.com/package/dsh-whale-mist/v/0.6.4)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -28,7 +28,7 @@
 | 项目 | 要求 | 说明 |
 | --- | --- | --- |
 | 操作系统 | Windows x64 | 仅支持 Windows 64 位桌面端 |
-| 宿主版本 | DeepSeek Harness `0.3.0-rc.2`（兼容 `0.2.2-rc.5`） | 0.6.3 桌面实测版本 |
+| 宿主版本 | DeepSeek Harness `0.3.0-rc.2`（兼容 `0.2.2-rc.5`） | 0.6.4 桌面实测版本 |
 | .NET 运行时 | **.NET 10 x64 运行时** | 仅使用 Wallpaper Engine 集成时需要 |
 | Wallpaper Engine | Steam 正版 + 对应壁纸 | 仅使用 Wallpaper Engine 集成时需要；本地图片/视频背景无需安装 |
 
@@ -38,10 +38,10 @@
 
 ### 方式一：从 npm 安装（推荐）
 
-在终端运行以下命令安装 [dsh-whale-mist@0.6.3](https://www.npmjs.com/package/dsh-whale-mist/v/0.6.3)：
+在终端运行以下命令安装 [dsh-whale-mist@0.6.4](https://www.npmjs.com/package/dsh-whale-mist/v/0.6.4)：
 
 ```powershell
-dsh plugin --profile desktop add dsh-whale-mist@0.6.3
+dsh plugin --profile desktop add dsh-whale-mist@0.6.4
 ```
 
 ### 方式二：从 GitHub Release 下载校验安装
@@ -49,7 +49,7 @@ dsh plugin --profile desktop add dsh-whale-mist@0.6.3
 <details>
 <summary>展开查看 GitHub ZIP 下载与 SHA-256 校验步骤</summary>
 
-1. 前往 [0.6.3 发行页](https://github.com/xuanlangzhu-hub/dsh-wallpaper-plugins/releases/tag/dsh-whale-mist-v0.6.3)，下载 `dsh-whale-mist-0.6.3-windows-x64.zip` 与同名 `.zip.sha256` 校验文件。
+1. 前往 [0.6.4 发行页](https://github.com/xuanlangzhu-hub/dsh-wallpaper-plugins/releases/tag/dsh-whale-mist-v0.6.4)，下载 `dsh-whale-mist-0.6.4-windows-x64.zip` 与同名 `.zip.sha256` 校验文件。
 2. 核对校验值后解压，按包内 `INSTALL.md` 说明安装。
 
 </details>
@@ -65,11 +65,11 @@ dsh plugin --profile desktop add dsh-whale-mist@0.6.3
 
 - **固定取景**：当前在单屏 `2560 × 1440` 下验证了场景、MP4 和网页代表壁纸。
 - **跟随桌面壁纸**：跟随主显示器选择独立播放；跟随查询限于已验证的 Wallpaper Engine 可执行文件版本，跟随不可用时，可尝试手动选择壁纸播放。
-- **变更与问题反馈**：完整版本变更与已知限制见 [0.6.3 发行说明](release-sources/0.6.3/RELEASE_NOTES.md)。提交反馈时请附上插件版本、壁纸名称与复现步骤。
+- **变更与问题反馈**：完整版本变更与已知限制见 [0.6.4 发行说明](release-sources/0.6.4/RELEASE_NOTES.md)。提交反馈时请附上插件版本、壁纸名称与复现步骤。
 
 ## 开发与构建
 
-- 当前交付的运行源码、原生源码与构建配方见 [0.6.3 发行材料](release-sources/0.6.3/README.md)。
+- 当前交付的运行源码、原生源码与构建配方见 [0.6.4 发行材料](release-sources/0.6.4/README.md)。
 - 实测范围与项目进展见 [项目状态](docs/PROJECT_STATUS.md)。
 - 共享开发目录 `dsh-whale-mist/` 中的旧 manifest 仅用于开发检查。
 
