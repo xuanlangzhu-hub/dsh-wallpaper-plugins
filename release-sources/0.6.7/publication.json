@@ -1,0 +1,38 @@
+{
+  "version": "0.6.7",
+  "github": {
+    "version": "0.6.7",
+    "url": "https://github.com/xuanlangzhu-hub/dsh-wallpaper-plugins/releases/tag/dsh-whale-mist-v0.6.7",
+    "releaseId": 484454643,
+    "targetCommit": "30025ee05ac385efc6985ffeeb0efb5d4cfd037e",
+    "latest": true,
+    "publishedAt": "2026-12-16T08:11:58Z",
+    "anonymousAssets": [
+      {
+        "file": "dsh-whale-mist-0.6.7-windows-x64.zip",
+        "bytes": 8031247,
+        "sha256": "77b426d14a1af2f43faa37b46e402be20ef8f1cab470a18cfd5503bdf6ca5cf7"
+      },
+      {
+        "file": "dsh-whale-mist-0.6.7-windows-x64.zip.sha256",
+        "bytes": 103,
+        "sha256": "1ee487aa89d0b2a316c1fd1879f74e369ff7c4ffab0766565a884cc1be5e8fd1"
+      }
+    ]
+  },
+  "npm": {
+    "version": "0.6.7",
+    "url": "https://www.npmjs.com/package/dsh-whale-mist/v/0.6.7",
+    "tags": {
+      "next": "0.6.0-rc.53.npm.1",
+      "latest": "0.6.7"
+    },
+    "publishedAt": "2026-12-16T08:18:51.456Z",
+    "archiveBytes": 8248209,
+    "sha256": "9cee05696c450b596accca728d76e9ef8cdcd02d153a6910a7a6c17e9021f7fe",
+    "shasum": "7ecc77c99256240297d4c2a3db2eb8db4b869dd1",
+    "integrity": "sha512-DKly+yQvidzNobRylxieyxMAZ+7AmY/ZWt5hU3wZOPfyQOTN7nfS3ksHNu+YBJ/F0QTjawuL7Mgbys0q6FeB+A==",
+    "anonymousDownloadIdentical": true
+  },
+  "desktopAcceptance": "0.6.7 / DeepSeek Harness 0.3.0-rc.2 (1080p/2K tiers, 30/60 FPS tiers, staging-direct capture, fast switch, and fixed-canvas selection fix verified)"
+}
