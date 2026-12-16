@@ -25,7 +25,7 @@
       "video/web fixed-canvas WallpaperClientProof geometry proof without redundant WGC CreateForWindow (0.6.5)",
       "fixed-canvas transient native-unavailable suppression, bounded 150ms frameHold, and 400ms active sample tolerance (0.6.5)",
       "custom dark palette picker with WCAG-safe HSL palette derivation and expanded accent coverage for user bubbles, blockquotes, list markers, and selection (0.6.6)",
-      "30/60 FPS capture tier toggle with zero-copy staging-direct GPU readback, TurboJPEG FastDct across all modes, and WGC FrameArrived event-driven pacing (0.6.7)",
+      "30/60 FPS capture tier and 1080p (default)/2K resolution tier toggles with zero-copy staging-direct GPU readback, TurboJPEG FastDct across all modes, and WGC FrameArrived event-driven pacing (0.6.7)",
       "prevent active fixed-canvas playback from stopping when browsing/selecting another wallpaper, and accelerate wallpaper switching via single-call --we-open --wait-window-ms + native startUtc + summary close reuse (0.6.7)"
     ]
   },

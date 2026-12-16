@@ -10,7 +10,7 @@ import { ProbeJournal } from './probe-log.js';
 import { runHelper, waitForWindow, normalizeWindow, validateLocation, newLocation } from './managed-window.js';
 import { createMediaBridge } from './media-bridge.js';
 import { fixedSourceMonitor, fixedWindowBounds } from './fixed-source.js';
-import { SCENES, PREVIEW_SECONDS, PLAYBACK_MODES, DEFAULT_PLAYBACK_MODE, ALLOWED_FPS, WINDOW_SIZE, resolveSceneRequest, describeScenes, sceneSelection, isSceneId } from './scenes.js';
+import { SCENES, PREVIEW_SECONDS, PLAYBACK_MODES, DEFAULT_PLAYBACK_MODE, ALLOWED_FPS, ALLOWED_RESOLUTIONS, WINDOW_SIZE, resolveSceneRequest, describeScenes, sceneSelection, isSceneId } from './scenes.js';
 import { stageRuntimeAssetGroup } from '../runtime-assets.js';
 
 /**
@@ -964,7 +964,13 @@ export function createPreviewSession(options = {}) {
     const selection = scene && typeof scene === 'object' ? scene : {};
     const legacyScene = typeof selection.sceneId === 'string' ? null : sceneSelection(selection);
     const request = resolveSceneRequest(
-      { scene: selection.sceneId ?? legacyScene.sceneId, mode: selection.mode, seconds: selection.seconds, ...(selection.fps !== undefined ? { fps: selection.fps } : {}) },
+      {
+        scene: selection.sceneId ?? legacyScene.sceneId,
+        mode: selection.mode,
+        seconds: selection.seconds,
+        ...(selection.fps !== undefined ? { fps: selection.fps } : {}),
+        ...(selection.resolution !== undefined ? { resolution: selection.resolution } : {}),
+      },
       { exists, resolveProject: () => {
         const project = typeof selection.project === 'string' && selection.project ? selection.project : SCENES.lucy.project;
         const sceneId = selection.sceneId ?? legacyScene.sceneId;
@@ -990,6 +996,7 @@ export function createPreviewSession(options = {}) {
       height: monitor?.launchSize?.height ?? monitor?.height ?? request.height,
       ...(monitor && { fixedCanvasMonitor: monitor, fixedCanvasType: selection.type ?? 'scene' }),
       fps: request.fps,
+      resolution: request.resolution,
       sceneId: request.sceneId,
       // The start-off-screen experiment stays off unless the caller asks for it; the
       // accepted order (create visible, capture, then move off screen) remains the default.
@@ -1433,6 +1440,7 @@ export function registerWallpaperRoutes(ctx, { scenes = SCENES, helper, logRoot,
     if (Object.hasOwn(source, 'mode')) projected.mode = source.mode;
     if (Object.hasOwn(source, 'seconds')) projected.seconds = source.seconds;
     if (Object.hasOwn(source, 'fps')) projected.fps = source.fps;
+    if (Object.hasOwn(source, 'resolution')) projected.resolution = source.resolution;
     return projected;
   };
 
@@ -1441,13 +1449,14 @@ export function registerWallpaperRoutes(ctx, { scenes = SCENES, helper, logRoot,
     // The bounded duration belongs to the caller's request; the Host re-verifies the id, not the clock.
     const seconds = Number.isInteger(body?.seconds) ? { seconds: body.seconds } : {};
     const fps = body?.fps !== undefined && body?.fps !== null ? { fps: body.fps } : {};
+    const resolution = body?.resolution !== undefined && body?.resolution !== null ? { resolution: body.resolution } : {};
     // The verified sample is resolved by its own whitelisted project, not by a lookup that could
     // silently answer for an unknown id. Its own file must exist: a missing sample is refused here
     // with its own message rather than being confused with "the whole service is unavailable".
     if (selection.sceneId === 'lucy') {
       const project = scenes.lucy?.project;
       if (!project || !exists(project)) throw new Error('scene file is missing: lucy');
-      return { ...selection, ...seconds, ...fps, project };
+      return { ...selection, ...seconds, ...fps, ...resolution, project };
     }
     const verify = privateVerifier ?? verifyScene ?? (library ? id => library.resolveForPlayback ? library.resolveForPlayback(id) : library.resolveSelection(id) : null);
     // A well-formed catalogue id is a real selection that this Host cannot resolve, which is a
@@ -1455,7 +1464,7 @@ export function registerWallpaperRoutes(ctx, { scenes = SCENES, helper, logRoot,
     if (!verify) throw new Error(`the wallpaper library is not configured, so ${selection.sceneId} cannot be verified`);
     const verified = await verify(selection.sceneId);
     if (!verified || verified.sceneId !== selection.sceneId) throw new Error(`the wallpaper library could not verify ${selection.sceneId}`);
-    return { sceneId: selection.sceneId, project: verified.project, type: verified.type, sourceProject: verified.sourceProject, entry: verified.entry, mode: selection.mode, ...seconds, ...fps };
+    return { sceneId: selection.sceneId, project: verified.project, type: verified.type, sourceProject: verified.sourceProject, entry: verified.entry, mode: selection.mode, ...seconds, ...fps, ...resolution };
   };
 
   const prepareSelection = async (token, selection) => {
@@ -1463,7 +1472,7 @@ export function registerWallpaperRoutes(ctx, { scenes = SCENES, helper, logRoot,
       if (/\.mp4$/i.test(selection.project ?? '')) throw new Error('MEDIA_BRIDGE_SELECTION: refresh the wallpaper library before starting video');
       return selection;
     }
-    resolveSceneRequest({ scene: selection.sceneId, mode: selection.mode, ...(selection.seconds !== undefined ? { seconds: selection.seconds } : {}), ...(selection.fps !== undefined ? { fps: selection.fps } : {}) }, { resolveProject: () => selection.project });
+    resolveSceneRequest({ scene: selection.sceneId, mode: selection.mode, ...(selection.seconds !== undefined ? { seconds: selection.seconds } : {}), ...(selection.fps !== undefined ? { fps: selection.fps } : {}), ...(selection.resolution !== undefined ? { resolution: selection.resolution } : {}) }, { resolveProject: () => selection.project });
     token.preparing = true;
     const describe = value => ({ sceneId: value.sceneId, type: value.type, project: value.sourceProject, entry: value.entry });
     try {
@@ -1498,6 +1507,7 @@ export function registerWallpaperRoutes(ctx, { scenes = SCENES, helper, logRoot,
       previewSeconds: PREVIEW_SECONDS,
       modes: PLAYBACK_MODES,
       allowedFps: ALLOWED_FPS,
+      allowedResolutions: ALLOWED_RESOLUTIONS,
       defaultMode: DEFAULT_PLAYBACK_MODE,
       scenes: describeScenes({ scenes, exists }),
       active: running,
@@ -1506,6 +1516,7 @@ export function registerWallpaperRoutes(ctx, { scenes = SCENES, helper, logRoot,
       // daily run or a stale mode after a restart.
       mode: liveConfig?.mode ?? null,
       fps: liveConfig?.fps ?? null,
+      resolution: liveConfig?.resolution ?? null,
       // The scene the live run is really capturing, taken from this run's own config. The UI must
       // never present the next selection as if the picture had already switched.
       activeSceneId: running ? liveConfig?.sceneId ?? null : null,
@@ -1949,12 +1960,12 @@ export function registerWallpaperRoutes(ctx, { scenes = SCENES, helper, logRoot,
 
   // Host-private id-only entry. Run exactly the same ownership, verification and cleanup
   // path as the existing restart endpoint; no new public route or path-bearing request.
-  const launchFromHost = async (sceneId, { verify = null, action = "restart", fixedCanvasMonitor = null, fps = undefined, signal = null } = {}) => {
+  const launchFromHost = async (sceneId, { verify = null, action = "restart", fixedCanvasMonitor = null, fps = undefined, resolution = undefined, signal = null } = {}) => {
     signal?.throwIfAborted();
     const monitor = fixedSourceMonitor(fixedCanvasMonitor);
     if (monitor && !offscreenStart) throw new Error('fixed canvas requires an initially offscreen source');
     if (!isSceneId(sceneId)) throw new Error('invalid Host wallpaper selection');
-    const body = Buffer.from(JSON.stringify({ scene: sceneId, mode: 'daily', ...(fps !== undefined ? { fps } : {}) }));
+    const body = Buffer.from(JSON.stringify({ scene: sceneId, mode: 'daily', ...(fps !== undefined ? { fps } : {}), ...(resolution !== undefined ? { resolution } : {}) }));
     const req = { method: 'POST', url: '/whale-wallpaper/'+action, headers: {},
       async *[Symbol.asyncIterator]() { yield body; } };
     let code = 0, payload, acceptedPlaybackGeneration = null;

@@ -415,6 +415,7 @@ return {createAuthorPanel,validateAuthorValue};
       weScene: "lucy",
       weMode: "preview",
       weFps: "30",
+      weResolution: "1080p",
       weAutoStart: false,
       weFollowDesktop: false,
       weAgeRatings: "Everyone",
@@ -441,7 +442,8 @@ return {createAuthorPanel,validateAuthorValue};
       motion: Object.freeze(["focus", "always"]),
       /** `daily` is the daily-driver mode; `preview` is the supervised time-boxed one. */
       weMode: Object.freeze(["daily", "preview"]),
-      weFps: Object.freeze(["30", "60"])
+      weFps: Object.freeze(["30", "60"]),
+      weResolution: Object.freeze(["1080p", "1440p"])
     });
     /**
      * Strict 6-digit hex color format.
@@ -2852,7 +2854,7 @@ return {readDesktopFollowPreferences,createDesktopFollowPreferenceBinding};
           return adoptHostPlayback(host,{width:dimensions.width,height:dimensions.height});
         },
         getFixedCanvasRun: () => running && fixedCanvasRun?.localGeneration === generation ? fixedCanvasRun : null,
-        async start(scene = "lucy", mode = DEFAULT_PLAYBACK_MODE, fps = undefined) {
+        async start(scene = "lucy", mode = DEFAULT_PLAYBACK_MODE, fps = undefined, resolution = undefined) {
           if (disposed || busy || (fenceOwner && !fenceOwner.released)) return status;
           const runAdmission = writeAdmission;
           activeStopId = 0;
@@ -2863,7 +2865,8 @@ return {readDesktopFollowPreferences,createDesktopFollowPreferenceBinding};
           try {
             const parsedFps = Number(fps);
             const fpsField = parsedFps === 30 || parsedFps === 60 ? { fps: parsedFps } : {};
-            const { ok, payload } = await command("start", { scene, mode, ...fpsField }, { admission: runAdmission });
+            const resField = resolution === "1080p" || resolution === "1440p" ? { resolution } : {};
+            const { ok, payload } = await command("start", { scene, mode, ...fpsField, ...resField }, { admission: runAdmission });
             // A stop, a source switch or an unload during the request invalidates this run;
             // the late reply must not resurrect it.
             if (disposed || runGeneration !== generation) {
@@ -2882,7 +2885,7 @@ return {readDesktopFollowPreferences,createDesktopFollowPreferenceBinding};
             return status;
           }
         },
-        async restart(scene = "lucy", mode = DEFAULT_PLAYBACK_MODE, fps = undefined) {
+        async restart(scene = "lucy", mode = DEFAULT_PLAYBACK_MODE, fps = undefined, resolution = undefined) {
           if (disposed || busy || (fenceOwner && !fenceOwner.released)) return status;
           const runAdmission = writeAdmission;
           activeStopId = 0;
@@ -2896,7 +2899,8 @@ return {readDesktopFollowPreferences,createDesktopFollowPreferenceBinding};
           try {
             const parsedFps = Number(fps);
             const fpsField = parsedFps === 30 || parsedFps === 60 ? { fps: parsedFps } : {};
-            const { ok, payload } = await command("restart", { scene, mode, ...fpsField }, { admission: runAdmission });
+            const resField = resolution === "1080p" || resolution === "1440p" ? { resolution } : {};
+            const { ok, payload } = await command("restart", { scene, mode, ...fpsField, ...resField }, { admission: runAdmission });
             const playbackGeneration = playbackId(payload);
             if (disposed || restartGeneration !== generation) {
               if (ok && playbackGeneration !== null) {
@@ -5525,9 +5529,9 @@ return {bindFixedCanvas,fixedCanvasButton,createFixedCanvasViewport,createFixedC
       let desiredSnapshot = null, confirmedSnapshot = null, snapshotWrite = null;
       function readHostSnapshot() {
         // The Host reads selection and policy here. The gallery and presets stay in the renderer.
-        const {background, weScene, weMode, weFps, weFollowDesktop, weAgeRatings} =
+        const {background, weScene, weMode, weFps, weResolution, weFollowDesktop, weAgeRatings} =
           controller.getSettingsSnapshot?.() ?? controller.read?.() ?? {};
-        const settings = {background, weScene, weMode, weFps, weFollowDesktop, weAgeRatings};
+        const settings = {background, weScene, weMode, weFps, weResolution, weFollowDesktop, weAgeRatings};
         if (desiredSnapshot && Object.keys(settings).every(key => settings[key] === desiredSnapshot.settings[key])) {
           return desiredSnapshot;
         }
@@ -6811,7 +6815,7 @@ function createNativeAppearanceSidebar({ctx, React, controller,layout=null,Steam
   const paletteOptions=Object.freeze([['ocean','深海'],['graphite','石墨'],['violet','暗紫'],['jade','墨绿'],['custom','自定义']]);
   const validPalette=value=>paletteOptions.some(([key])=>key===value);
   const validAccentColor=value=>typeof value==='string'&&/^#[0-9a-fA-F]{6}$/.test(value);
-  const fieldErrors = {brightness:null,mask:null,blur:null,surface:null,chatBackdrop:null,textContrast:null,theme:null,palette:null,paletteColor:null,accentMode:null,accentColor:null,sidebar:null,canvas:null,glass:null,opaqueSidebar:null,motion:null,background:null,weMode:null,weFps:null,weAutoStart:null,panelMaterial:null};
+  const fieldErrors = {brightness:null,mask:null,blur:null,surface:null,chatBackdrop:null,textContrast:null,theme:null,palette:null,paletteColor:null,accentMode:null,accentColor:null,sidebar:null,canvas:null,glass:null,opaqueSidebar:null,motion:null,background:null,weMode:null,weFps:null,weResolution:null,weAutoStart:null,panelMaterial:null};
   const validValue = (key,value) => Object.hasOwn(ranges,key) && Number.isInteger(value) && value>=ranges[key][0] && value<=ranges[key][1];
   let disposed = false, failure = null, snapshot,galleryOpen=false,query='',page=0,selectionError=null;
   let accentColorRetry=null;
@@ -6968,7 +6972,7 @@ function createNativeAppearanceSidebar({ctx, React, controller,layout=null,Steam
     return Object.freeze({objectPreview,activeId,title,selectedId,
       selectedType:selectedId==='lucy'?'scene':item?.type ?? null,state:labels[state] ? state : 'unknown',selectedTitle:followEnabled?'桌面壁纸':selectedId?labelFor(selectedId):'尚未选择壁纸',
       preset,
-      playAction:action,playMode:mode,playFps:['30','60'].includes(settings.weFps)?settings.weFps:null,playGeneration:Number.isSafeInteger(status.generation)?status.generation:null,playLabel,canPlay,canStopActive,playBusy:gate.busy||pendingCleanup||externalStarting,playHint,
+      playAction:action,playMode:mode,playFps:['30','60'].includes(settings.weFps)?settings.weFps:null,playResolution:['1080p','1440p'].includes(settings.weResolution)?settings.weResolution:null,playGeneration:Number.isSafeInteger(status.generation)?status.generation:null,playLabel,canPlay,canStopActive,playBusy:gate.busy||pendingCleanup||externalStarting,playHint,
       showEnableWallpaper,canEnableWallpaper,enableWallpaperTicket:canEnableWallpaper?sourceEnableEpoch:null,backgroundEnableError:fieldErrors.background,
       showCloseWallpaper:settings.background==='wallpaper'&&!!closeState,canCloseWallpaper,closeWallpaperTicket:canCloseWallpaper?sourceEnableEpoch:null,
       closeWallpaperAction:closeAction,sourceBusy:!!sourceJob,closeWallpaperLabel:sourceJob?.kind==='close'?'正在关闭…':closeAction==='retry'?'重试关闭':closeAction==='inspect'?'检查关闭':'关闭背景',
@@ -6977,8 +6981,8 @@ function createNativeAppearanceSidebar({ctx, React, controller,layout=null,Steam
       catalogLoading:catalogState.loading||library?.loading===true||library?.state==='loading',catalogError:!ready?(catalogState.error??(library?.state==='failed'?'壁纸目录读取失败':null)):null,
       galleryOpen,galleryQuery:query,galleryPage:page,galleryCount:matches,galleryPages:Math.max(1,Math.ceil(matches/12)),galleryRows:pageRows,galleryRatings:filter,galleryVersion,selectionError,
       followEnabled,followControlled,followView,canSetFollow:session&&settings.background==='wallpaper'&&admitted()&&followView.canToggle&&(followEnabled||!pendingCleanup&&!gate.busy&&!gate.draining&&!gate.unknown),
-      autoStart,autoEligible,canSetMode:optionsEditable&&!followEnabled,canSetFps:optionsEditable,canSetAutoStart:session&&admitted()&&typeof controller.set==='function'&&autoStart!==null&&(autoStart||autoEligible),
-      modeError:fieldErrors.weMode,fpsError:fieldErrors.weFps,autoStartError:fieldErrors.weAutoStart,
+      autoStart,autoEligible,canSetMode:optionsEditable&&!followEnabled,canSetFps:optionsEditable,canSetResolution:optionsEditable,canSetAutoStart:session&&admitted()&&typeof controller.set==='function'&&autoStart!==null&&(autoStart||autoEligible),
+      modeError:fieldErrors.weMode,fpsError:fieldErrors.weFps,resolutionError:fieldErrors.weResolution,autoStartError:fieldErrors.weAutoStart,
       authorContext:!followEnabled&&author&&(!editorGate||editorGate.getSnapshot().nativeAllowed)&&session&&settings.background==='wallpaper'&&!!selectedId&&activeId===selectedId&&
         (selectedId==='lucy'||['scene','web'].includes(item?.type))&&[status.activeSceneId,status.host?.activeSceneId].every(id=>id==null||id===selectedId)&&ready&&eligible&&
         Number.isSafeInteger(status.generation)&&status.generation>=0&&!gate.busy&&!gate.draining&&!gate.unknown&&!pendingCleanup&&['playing','connecting','waiting'].includes(state)?JSON.stringify([editorGeneration,current,selectedId,activeId,status.generation,filter]):null,
@@ -7090,12 +7094,12 @@ function createNativeAppearanceSidebar({ctx, React, controller,layout=null,Steam
     setPlaybackOption(key,value){
       if(disposed)return {ok:false,error:'disposed'};
       if(!admitted())return {ok:false,error:'editor-suspended'};
-      if(!(key==='weMode'&&['daily','preview'].includes(value)||key==='weFps'&&['30','60'].includes(value)||key==='weAutoStart'&&typeof value==='boolean'))return {ok:false,error:'invalid-playback-option'};
+      if(!(key==='weMode'&&['daily','preview'].includes(value)||key==='weFps'&&['30','60'].includes(value)||key==='weResolution'&&['1080p','1440p'].includes(value)||key==='weAutoStart'&&typeof value==='boolean'))return {ok:false,error:'invalid-playback-option'};
       refresh();
-      if(!(key==='weMode'?snapshot.canSetMode:key==='weFps'?snapshot.canSetFps:snapshot.canSetAutoStart)||key==='weAutoStart'&&value&&!snapshot.autoEligible)return {ok:false,error:'playback-option-unavailable'};
+      if(!(key==='weMode'?snapshot.canSetMode:key==='weFps'?snapshot.canSetFps:key==='weResolution'?snapshot.canSetResolution:snapshot.canSetAutoStart)||key==='weAutoStart'&&value&&!snapshot.autoEligible)return {ok:false,error:'playback-option-unavailable'};
       fieldErrors[key]=null;
       try{
-        const old=key==='weMode'?snapshot.playMode:key==='weFps'?snapshot.playFps:snapshot.autoStart;
+        const old=key==='weMode'?snapshot.playMode:key==='weFps'?snapshot.playFps:key==='weResolution'?snapshot.playResolution:snapshot.autoStart;
         if(old!==value)controller.set(key,value);
         if(controller.getSettingsSnapshot()?.[key]!==value)throw Error('rejected');
         refresh();return {ok:true,value};
@@ -7113,8 +7117,8 @@ function createNativeAppearanceSidebar({ctx, React, controller,layout=null,Steam
         const result=await (action==='stop'?follow.stop():follow.play());
         return {...controller.wallpaper.getStatus(),...result,accepted:result.ok===true};
       })();
-      const target=snapshot.selectedId,mode=snapshot.playMode,fps=Number(snapshot.playFps||'30');
-      return transport.run(action==='switch'?'start':action,()=>action==='switch'?controller.wallpaper.restart(target,mode,fps):action==='start'?controller.wallpaper.start(target,mode,fps):controller.wallpaper.stop('user'));
+      const target=snapshot.selectedId,mode=snapshot.playMode,fps=Number(snapshot.playFps||'30'),resolution=snapshot.playResolution||'1080p';
+      return transport.run(action==='switch'?'start':action,()=>action==='switch'?controller.wallpaper.restart(target,mode,fps,resolution):action==='start'?controller.wallpaper.start(target,mode,fps,resolution):controller.wallpaper.stop('user'));
     },
     stopActive(expectedActive,expectedGeneration){
       if(disposed)return Promise.resolve({ok:false,error:'disposed'});
@@ -7759,7 +7763,7 @@ function createNativeAppearanceSidebar({ctx, React, controller,layout=null,Steam
       onClick:()=>api.closeWallpaper(view.closeWallpaperTicket,viewToken)},view.closeWallpaperLabel);
   }
   function PlaybackOptions({view,viewToken,sourceErrorId}) {
-    const id=React.useId(),node=React.useRef(null),error=view.modeError||view.fpsError||view.autoStartError;
+    const id=React.useId(),node=React.useRef(null),error=view.modeError||view.fpsError||view.resolutionError||view.autoStartError;
     React.useEffect(()=>{if(error&&node.current)node.current.open=true;},[error]);
     return h('details',{ref:node,'data-whale-playback-options':true,style:{marginTop:'16px',minWidth:0}},
       h('summary',{style:{cursor:'pointer'}},'播放选项',error?h('span',{'data-whale-group-error':true,'aria-label':'此组有问题'},' !'):null),
@@ -7785,6 +7789,17 @@ function createNativeAppearanceSidebar({ctx, React, controller,layout=null,Steam
             h('option',{value:'30',title:'默认省电档，30 FPS 上限'},'30 FPS（省电）'),
             h('option',{value:'60',title:'流畅档，60 FPS 上限（功耗略高）'},'60 FPS（流畅）')),
           view.fpsError?h('span',{id:id+'-fps-error',role:'alert'},view.fpsError):null),
+        h('div',{style:{display:'grid',gap:'6px',minWidth:0}},
+          h('span',{id:id+'-res-label'},'采集清晰度'),
+          h(Select,{id:id+'-res',presentation:'segments',choicePage:'wallpaper','aria-labelledby':id+'-res-label','data-whale-playback-option':'weResolution',value:view.playResolution??'',disabled:!view.canSetResolution,
+            title:'对下次普通播放与跟随播放生效；固定取景始终按主屏原生 2K 采集',
+            style:{width:'100%',minWidth:0,boxSizing:'border-box',font:'inherit',opacity:view.canSetResolution?1:0.5},
+            'aria-invalid':view.resolutionError?true:undefined,'aria-describedby':view.resolutionError?id+'-res-error':undefined,
+            onChange:event=>api.setPlaybackOption('weResolution',event.value)},
+            view.playResolution===null?h('option',{value:'',disabled:true},'暂不可用'):null,
+            h('option',{value:'1080p',title:'默认高清档，1920×1080 采集'},'1080p（高清）'),
+            h('option',{value:'1440p',title:'2K 超清档，2560×1440 采集（清晰度最高）'},'2K（超清）')),
+          view.resolutionError?h('span',{id:id+'-res-error',role:'alert'},view.resolutionError):null),
         h('div',{style:{display:'grid',gap:'6px',minWidth:0}},
           h('label',{htmlFor:id+'-auto',style:{display:'flex',alignItems:'center',gap:'8px'}},
             h('input',{id:id+'-auto',type:'checkbox','data-whale-playback-option':'weAutoStart',checked:view.autoStart===true,disabled:!view.canSetAutoStart,
@@ -8722,15 +8737,15 @@ return {createNativeAppearanceSidebar,attachNativeAppearanceSidebar,createAppear
           // The settings UI talks to the public controller only. Every explicit action marks
           // the user's intent, which is what cancels a pending automatic start.
           ...wallpaper,
-          start: (scene = "lucy", mode = DEFAULT_PLAYBACK_MODE, fps = Number(settings.weFps || "30")) => {
+          start: (scene = "lucy", mode = DEFAULT_PLAYBACK_MODE, fps = Number(settings.weFps || "30"), resolution = settings.weResolution || "1080p") => {
             userActionRevision++;
             controller.desktopFollowRuntime?.markUserAction?.();
-            return wallpaper.start(scene, mode, fps);
+            return wallpaper.start(scene, mode, fps, resolution);
           },
-          restart: (scene = "lucy", mode = DEFAULT_PLAYBACK_MODE, fps = Number(settings.weFps || "30")) => {
+          restart: (scene = "lucy", mode = DEFAULT_PLAYBACK_MODE, fps = Number(settings.weFps || "30"), resolution = settings.weResolution || "1080p") => {
             userActionRevision++;
             controller.desktopFollowRuntime?.markUserAction?.();
-            return wallpaper.restart(scene, mode, fps);
+            return wallpaper.restart(scene, mode, fps, resolution);
           },
           stop: (reason = "user") => {
             userActionRevision++;
@@ -9031,7 +9046,7 @@ return {createNativeAppearanceSidebar,attachNativeAppearanceSidebar,createAppear
               || host.failed !== false || host.cleanupPending || wallpaper.hasPendingCleanup()) { finish(); return; }
             started = true;
             finish();
-            await wallpaper.start(sceneAtStart, "daily", Number(settings.weFps || "30"));
+            await wallpaper.start(sceneAtStart, "daily", Number(settings.weFps || "30"), settings.weResolution || "1080p");
           } catch {
             scheduleRetry();
           } finally { starting = false; }

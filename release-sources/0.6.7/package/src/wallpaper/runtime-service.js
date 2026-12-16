@@ -19,11 +19,13 @@ export function createDesktopFollowRuntimeService({library,wallpaper,queryPort=n
   },
   async restart(id){
    const context=startup,verify=target=>bridge.verifyForPlayback(target,{allowedRatings:core.state().allowedRatings});
-   const fps=Number(readSettings?.()?.weFps)===60?60:30;
-   if(!context)return wallpaper.restartFromHost(id,{verify,fps});
+   const currentSettings=readSettings?.();
+   const fps=Number(currentSettings?.weFps)===60?60:30;
+   const resolution=currentSettings?.weResolution==='1440p'?'1440p':'1080p';
+   if(!context)return wallpaper.restartFromHost(id,{verify,fps,resolution});
    if(!idle()){startupStatus='occupied';throw Error('startup-source-occupied');}
    context.creating=true;
-   try{const value=await wallpaper.startFromHost(id,{verify,fps});context.createdGeneration=value.hostPlaybackGeneration;return value;}
+   try{const value=await wallpaper.startFromHost(id,{verify,fps,resolution});context.createdGeneration=value.hostPlaybackGeneration;return value;}
    finally{context.creating=false;}
   }};
  const core=createDesktopFollowController({lookup:bridge,playback,query:options=>queryPort.query(options),...limits});

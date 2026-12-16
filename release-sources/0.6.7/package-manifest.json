@@ -1,15 +1,15 @@
 {
   "version": "0.6.7",
   "archive": "dsh-whale-mist-0.6.7.tgz",
-  "archiveBytes": 8247343,
-  "sha256": "7e865095e675f6cd9f55109e01ff413a0b2bc1dc3d1c2caef466a00470f59d9c",
-  "shasum": "c9e72769f039fae4ca092b463427609a7929da5a",
-  "integrity": "sha512-Yh3asHJbeoETcNp7J983w5qA7dc6XB54K/WUZnoBvXt81ocz5wZvoeoLMFKaDgRiu+2rauLZfduQS0lq9Mm39w==",
+  "archiveBytes": 8248209,
+  "sha256": "9cee05696c450b596accca728d76e9ef8cdcd02d153a6910a7a6c17e9021f7fe",
+  "shasum": "7ecc77c99256240297d4c2a3db2eb8db4b869dd1",
+  "integrity": "sha512-DKly+yQvidzNobRylxieyxMAZ+7AmY/ZWt5hU3wZOPfyQOTN7nfS3ksHNu+YBJ/F0QTjawuL7Mgbys0q6FeB+A==",
   "files": [
     {
       "file": "BUILD_PROVENANCE.json",
-      "bytes": 14531,
-      "sha256": "fab31005e314be829bcca576b5b6bb3dac2e5c2f3f176972e226ebc49448b903"
+      "bytes": 14571,
+      "sha256": "af153bdc4eebc002e8c03d9f4e1c7fddb28459a051ca935ef08c545ee8897665"
     },
     {
       "file": "LICENSE",
@@ -213,8 +213,8 @@
     },
     {
       "file": "src/client.js",
-      "bytes": 609162,
-      "sha256": "cec513a917f4b57f99dd5c5cc9cebd45f01fccb86caeaffcd336ecc9b8f88c3a"
+      "bytes": 611347,
+      "sha256": "3232ce09ab4c1dae2bd1d8bfac3b99d38f096ea29eb4524541de715bf8445fe3"
     },
     {
       "file": "src/index.js",
@@ -443,13 +443,13 @@
     },
     {
       "file": "src/wallpaper/runtime-service.js",
-      "bytes": 6055,
-      "sha256": "17960cf4513ef859623eead77b1b9d912c983192a617414bad0870a64120c21d"
+      "bytes": 6196,
+      "sha256": "863ca8fcc7f14ec9ea97b455a9904df9ca57e015e87410bd180d9ee6338343a5"
     },
     {
       "file": "src/wallpaper/scenes.js",
-      "bytes": 5895,
-      "sha256": "0ce571026414e2741b86579d558f47703bdf6bad3688301d2d18e66541d48bef"
+      "bytes": 6545,
+      "sha256": "77c86283ad296b781b6b44125f7d7e54eaeca110d112ddbd38d12711b1eeed6f"
     },
     {
       "file": "src/wallpaper/scheduled-service.js",
@@ -463,8 +463,8 @@
     },
     {
       "file": "src/wallpaper/session.js",
-      "bytes": 98807,
-      "sha256": "247a40e0dc8e26a4b73c50d8fece9305d892eaab90e11a0df6a56b8aa4ffd079"
+      "bytes": 99508,
+      "sha256": "654e276a9ed8197951f16d0cc3e519f4bf54e29b5c0c7c56c9abfb21767dd644"
     },
     {
       "file": "src/wallpaper/steam-library.js",

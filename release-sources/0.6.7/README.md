@@ -1,6 +1,6 @@
 # Whale 外观 0.6.7 发行来源
 
-`package/` 保存 npm 与 GitHub 安装包的完整载荷，`native/` 保存对应原生助手源码。基于 0.6.6 新增采集帧率两档开关（`30 FPS` / `60 FPS`）、修复固定取景播放中点选其他壁纸误停问题，并对 `WallpaperProbe.exe` 与切换链路引入 `staging-direct` 零拷贝直出编码、全模式默认 `TurboJPEG FastDct`、WGC `FrameArrived` 事件唤醒与单次 `--we-open --wait-window-ms` + 原生 `startUtc` 快速切换优化。`WallpaperProbe.exe` / `WallpaperProbe.dll` 已基于更新后的 `native/wallpaper-probe/` 源码使用 .NET 10 SDK 重新构建；`DailyFixedCanvas` 与第三方组件与 0.6.6 逐字节一致。
+`package/` 保存 npm 与 GitHub 安装包的完整载荷，`native/` 保存对应原生助手源码。基于 0.6.6 新增采集清晰度两档（默认 `1080p` / `2K`）与采集帧率两档开关（`30 FPS` / `60 FPS`）、修复固定取景播放中点选其他壁纸误停问题，并对 `WallpaperProbe.exe` 与切换链路引入 `staging-direct` 零拷贝直出编码、全模式默认 `TurboJPEG FastDct`、WGC `FrameArrived` 事件唤醒与单次 `--we-open --wait-window-ms` + 原生 `startUtc` 快速切换优化。`WallpaperProbe.exe` / `WallpaperProbe.dll` 已基于更新后的 `native/wallpaper-probe/` 源码使用 .NET 10 SDK 重新构建；`DailyFixedCanvas` 与第三方组件与 0.6.6 逐字节一致。
 
 ## 重建安装包
 

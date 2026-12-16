@@ -19,6 +19,12 @@ export const SCENES = createScenes();
 export const PREVIEW_SECONDS = Object.freeze({ min: 30, max: 300, default: 180 });
 export const FPS = 30;
 export const ALLOWED_FPS = Object.freeze([30, 60]);
+export const RESOLUTIONS = Object.freeze({
+  '1080p': Object.freeze({ width: 1920, height: 1080 }),
+  '1440p': Object.freeze({ width: 2560, height: 1440 }),
+});
+export const DEFAULT_RESOLUTION = '1080p';
+export const ALLOWED_RESOLUTIONS = Object.freeze(Object.keys(RESOLUTIONS));
 
 /**
  * Playback modes. `preview` is the supervised, time-boxed experiment and stays the
@@ -29,8 +35,8 @@ export const ALLOWED_FPS = Object.freeze([30, 60]);
 export const PLAYBACK_MODES = Object.freeze(['preview', 'daily']);
 export const DEFAULT_PLAYBACK_MODE = 'preview';
 
-/** The single accepted window size; the frontend cannot ask for arbitrary sizes. */
-export const WINDOW_SIZE = Object.freeze({ width: 1280, height: 720 });
+/** Default capture window size (1080p); caller may pick only from ALLOWED_RESOLUTIONS. */
+export const WINDOW_SIZE = RESOLUTIONS[DEFAULT_RESOLUTION];
 
 /** Why playback cannot start, in a shape the UI can turn into a message. */
 export const UNAVAILABLE_REASON = Object.freeze({
@@ -114,7 +120,15 @@ export function resolveSceneRequest(payload, { scenes = SCENES, exists = () => t
     }
     fps = parsedFps;
   }
-  return { sceneId, mode, project, seconds, width: WINDOW_SIZE.width, height: WINDOW_SIZE.height, fps };
+  let resolution = DEFAULT_RESOLUTION;
+  if (body.resolution !== undefined && body.resolution !== null) {
+    if (typeof body.resolution !== 'string' || !ALLOWED_RESOLUTIONS.includes(body.resolution)) {
+      throw new Error(`unsupported resolution: ${String(body.resolution)}`);
+    }
+    resolution = body.resolution;
+  }
+  const size = RESOLUTIONS[resolution];
+  return { sceneId, mode, project, seconds, resolution, width: size.width, height: size.height, fps };
 }
 
 /** Scene list for the UI, with the local sample dependency made explicit. */
