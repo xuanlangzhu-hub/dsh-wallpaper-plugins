@@ -1,0 +1,38 @@
+{
+  "version": "0.6.9",
+  "github": {
+    "version": "0.6.9",
+    "url": "https://github.com/xuanlangzhu-hub/dsh-wallpaper-plugins/releases/tag/dsh-whale-mist-v0.6.9",
+    "releaseId": 484734939,
+    "targetCommit": "d5fab3368dd2d474cce37037fb879cceee0f0d6e",
+    "latest": true,
+    "publishedAt": "2026-12-16T12:04:10Z",
+    "anonymousAssets": [
+      {
+        "file": "dsh-whale-mist-0.6.9-windows-x64.zip",
+        "bytes": 8032052,
+        "sha256": "8fa3fccec4719c189ba5c1193456516c25f4ae79a979153efd4dde1e5172324d"
+      },
+      {
+        "file": "dsh-whale-mist-0.6.9-windows-x64.zip.sha256",
+        "bytes": 103,
+        "sha256": "dcf232848302fd5f87d4334abc63d9ddba617faba7bac77e2006d0e50be186cf"
+      }
+    ]
+  },
+  "npm": {
+    "version": "0.6.9",
+    "url": "https://www.npmjs.com/package/dsh-whale-mist/v/0.6.9",
+    "tags": {
+      "next": "0.6.0-rc.53.npm.1",
+      "latest": "0.6.9"
+    },
+    "publishedAt": "2026-12-16T12:08:16.032Z",
+    "archiveBytes": 8249891,
+    "sha256": "274c3fe0697668e56fa1b5405bced3c4698943185330d76afa7b3da1f05bc4f5",
+    "shasum": "406c560c4c3f41c9b5339c21c90ec47c7c5d3e66",
+    "integrity": "sha512-EM9KA44SXIljewiynddvRgkP5ng88RqQBZiY7u0bqMDA9OSkPSH0x1nJmh5CYK5dOgJqkKtmZChcJIkNcFQXdA==",
+    "anonymousDownloadIdentical": true
+  },
+  "desktopAcceptance": "0.6.9 / DeepSeek Harness 0.3.0-rc.2 (composer Backspace/Space scroll guard verified)"
+}
