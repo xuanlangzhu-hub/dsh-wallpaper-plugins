@@ -1,0 +1,38 @@
+{
+  "version": "0.6.8",
+  "github": {
+    "version": "0.6.8",
+    "url": "https://github.com/xuanlangzhu-hub/dsh-wallpaper-plugins/releases/tag/dsh-whale-mist-v0.6.8",
+    "releaseId": 484682927,
+    "targetCommit": "fc8ea36b5ebc96ed94408ae840e4d28e1f647c5e",
+    "latest": true,
+    "publishedAt": "2026-12-16T11:21:59Z",
+    "anonymousAssets": [
+      {
+        "file": "dsh-whale-mist-0.6.8-windows-x64.zip",
+        "bytes": 8031266,
+        "sha256": "e211d7d15d80a2426f879c1b938842666c7f12ff93641354351e8010763a59a3"
+      },
+      {
+        "file": "dsh-whale-mist-0.6.8-windows-x64.zip.sha256",
+        "bytes": 103,
+        "sha256": "e5583cb3abe2033259d057678fb807425afb3440ff9264975e9a726a128e02e5"
+      }
+    ]
+  },
+  "npm": {
+    "version": "0.6.8",
+    "url": "https://www.npmjs.com/package/dsh-whale-mist/v/0.6.8",
+    "tags": {
+      "next": "0.6.0-rc.53.npm.1",
+      "latest": "0.6.8"
+    },
+    "publishedAt": "2026-12-16T11:26:06.233Z",
+    "archiveBytes": 8248957,
+    "sha256": "68746b34ca8965359dd8352f42e5e31b084e63dfd6d65e9db31dd3693ea8b018",
+    "shasum": "7bab7cc858a34344fa694902231d66fc73591530",
+    "integrity": "sha512-oXS46asjW2l4fkjpsQi+fgUSv8N6ESeUT4HHxIbl5HElQoQkBU87ocpWhO2kj+ytWu5EAIsD3W5zEwTwwQm7Aw==",
+    "anonymousDownloadIdentical": true
+  },
+  "desktopAcceptance": "0.6.8 / DeepSeek Harness 0.3.0-rc.2 (seamless minimize and Alt+Tab restore verified)"
+}

@@ -16,3 +16,5 @@ python release-sources/0.6.8/build-release.py --npm-cli $npmCli --output release
 原生助手使用 Windows x64 的 .NET 10 SDK 构建，项目直接引用随包 DLL，源码和构建指纹见 `package/BUILD_PROVENANCE.json`。TurboJPEG 使用未修改的 libjpeg-turbo 3.1.4.1 源码构建，来源和构建选项同样记录在该文件中。原始许可随包分发。
 
 [发行说明](RELEASE_NOTES.md) · [安装说明](INSTALL.md)
+
+GitHub ZIP 内的 tgz 与 npm 公开下载的 tgz 已逐字节核对。 [发布记录](publication.json)
